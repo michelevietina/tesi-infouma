@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+Dataset_Completo_Analizzato.parquet
+Dataset_completo_YT.parquet
+Dataset_Unico_Analizzato.parquet
+Reddit_Analizzato.parquet
+Reddit_Comments_Piatto.parquet
+output_js/
+dataset_youtube/
+risultati_modello/
