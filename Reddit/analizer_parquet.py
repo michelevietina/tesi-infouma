@@ -6,16 +6,16 @@ def main():
     file_input = "Reddit_Comments_Piatto.parquet"
     file_output = "Reddit_Analizzato.parquet"
 
-    print(f"⏳ Caricamento del dataset {file_input}...")
+    print(f" Caricamento del dataset {file_input}...")
     df = pd.read_parquet(file_input)
 
     # Inizializziamo il modello Transformer (assicurati sia lo stesso di YT)
     nome_modello = "IMSyPP/hate_speech_it" 
     
-    print(f"🤖 Inizializzazione del modello '{nome_modello}'...")
+    print(f" Inizializzazione del modello '{nome_modello}'...")
     classificatore = pipeline("text-classification", model=nome_modello, truncation=True, max_length=512)
 
-    print(f"🚀 Inizio classificazione di {len(df)} commenti. Mettiti comodo...")
+    print(f" Inizio classificazione di {len(df)} commenti. Mettiti comodo...")
     
     # Creiamo DUE liste vuote: una per le etichette e una per i punteggi
     risultati_labels = []
@@ -42,7 +42,7 @@ def main():
 
     # Salvataggio
     df.to_parquet(file_output, index=False)
-    print(f"\n🎉 Finito! Dataset analizzato e salvato in: {file_output}")
+    print(f"\n Finito! Dataset analizzato e salvato in: {file_output}")
 
 if __name__ == "__main__":
     main()
