@@ -8,6 +8,8 @@ from nltk.stem import SnowballStemmer
 from collections import Counter
 from pathlib import Path
 
+plt.rcParams.update({'font.size':14})
+
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 df = pd.read_parquet(percorso_dataset)
 
@@ -91,12 +93,12 @@ print(structural_stats)
 
 
 structural_stats_rounded = structural_stats.round(2)
+nuovi_nomi = {c: c.replace('_', '\n') for c in structural_stats_rounded.columns}
+structural_stats_rounded = structural_stats_rounded.rename(columns=nuovi_nomi)
 
-# 2. Creazione della figura e dell'asse
-fig, ax = plt.subplots(figsize=(7, 3))
-ax.axis('off')  # Nascondiamo gli assi classici dei grafici
+fig, ax = plt.subplots(figsize=(15, 4)) 
+ax.axis('off')
 
-# 3. Costruzione della tabella
 tabella = ax.table(
     cellText=structural_stats_rounded.values,
     rowLabels=structural_stats_rounded.index,
@@ -105,25 +107,23 @@ tabella = ax.table(
     loc='center'
 )
 
-# 4. Stile della tabella
 tabella.auto_set_font_size(False)
-tabella.set_fontsize(11)
-tabella.auto_set_column_width(col=list(range(len(structural_stats_rounded.columns)))) # Regoliamo la larghezza e l'altezza delle celle
-tabella.scale(1, 2.5)
+tabella.set_fontsize(14) 
 
-# Coloriamo le intestazioni di righe e colonne per un look accademico
+# 3. Forza Matplotlib ad adattare la larghezza delle colonne al nuovo contenuto
+tabella.auto_set_column_width(col=list(range(len(structural_stats_rounded.columns))))
+
+# 4. Scala le celle in altezza per fare spazio al testo su due righe
+tabella.scale(1, 2.2) 
+
 for (row, col), cell in tabella.get_celld().items():
     if row == 0 or col == -1:
         cell.set_text_props(weight='bold', color='white')
-        cell.set_facecolor('#2c3e50')  # Grigio scuro/blu per le intestazioni
+        cell.set_facecolor('#2c3e50')
     else:
-        cell.set_facecolor('#ecf0f1')  # Grigio chiarissimo per le celle coi dati
+        cell.set_facecolor('#ecf0f1')
 
-# 5. Titolo e visualizzazione
-plt.title("Confronto Metriche Strutturali: YouTube vs Reddit", fontweight='bold', pad=20, fontsize=14)
-plt.tight_layout()
+plt.title("Confronto Metriche Strutturali: YouTube vs Reddit", fontweight='bold', pad=15, fontsize=16)
 
-# Salva anche l'immagine in alta risoluzione se ti serve per la tesi
-plt.savefig("tabella_metriche_strutturali.png", dpi=1100, bbox_inches='tight')
-
+plt.savefig("tabella_metriche_strutturali.png", dpi=300, bbox_inches='tight', pad_inches=0.1)
 plt.show()

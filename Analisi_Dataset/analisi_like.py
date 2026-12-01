@@ -2,6 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+plt.rcParams.update({'font.size':14})
+
+
 # 1. Percorso del dataset
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 
@@ -54,11 +57,11 @@ tabella_risultati['hate_label_testo'] = pd.Categorical(
 tabella_risultati = tabella_risultati.sort_values(by=['piattaforma', 'hate_label_testo'])
 
 # Creazione della figura con matplotlib
-fig, ax = plt.subplots(figsize=(8, 3.5))
+fig, ax = plt.subplots(figsize=(12, 7))
 ax.axis('off')
 ax.axis('tight')
 
-col_labels = ['Piattaforma', 'Livello di Tossicità', 'Media (Like/Upvote)', 'Mediana', 'Totale Commenti']
+col_labels = ['Piattaforma', 'Livello di Tossicità', 'Media Like/Upvote', 'Mediana', 'Totale Commenti']
 cell_values = tabella_risultati.values
 
 # Disegno della tabella grafica
@@ -70,7 +73,7 @@ table = ax.table(
 )
 
 table.auto_set_font_size(False)
-table.set_fontsize(10)
+table.set_fontsize(16)
 table.scale(1, 1.4) # Regola l'altezza delle celle
 
 # Coloriamo l'intestazione di blu (coerente con gli altri grafici)
@@ -79,13 +82,11 @@ for key, cell in table.get_celld().items():
         cell.set_facecolor('#3498db')
         cell.set_text_props(color='white', fontweight='bold')
 
-plt.title("Distribuzione del gradimento e dei volumi per categoria di tossicità", fontsize=11, fontweight='bold', pad=15)
+plt.title("Distribuzione del gradimento e dei volumi per categoria di tossicità", fontsize=16, fontweight='bold', pad=15)
 plt.tight_layout()
 
-# Creazione della cartella 'immagini' (se non esiste) e salvataggio
-output_cartella = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\immagini")
-output_cartella.mkdir(parents=True, exist_ok=True)
-output_file = output_cartella / "Tabella_Gradimento.png"
+
+output_file="Tabella_Gradimento.png"
 
 plt.savefig(output_file, dpi=300, bbox_inches='tight')
 plt.show()

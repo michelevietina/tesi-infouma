@@ -2,6 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+plt.rcParams.update({'font.size': 14})
+
 # Percorso del dataset unito
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 
@@ -45,9 +47,7 @@ top_10_tossici = tabella_yt_completa.sort_values(by='Tossicità_Totale_%', ascen
 print("\n--- TOP 10 CREATOR YOUTUBE PER % DI TOSSICITÀ (Senza filtri) ---")
 print(top_10_tossici[['Totale_Commenti', 'Accettabile', 'Tossicità_Totale_%']].round(2))
 
-# ==========================================
-# GENERAZIONE DEL GRAFICO TRASPARENTE
-# ==========================================
+
 plt.figure(figsize=(15, 10))
 barre = plt.barh(top_10_tossici.index, top_10_tossici['Tossicità_Totale_%'], color='#d9534f', edgecolor='black', linewidth=0.8)
 
@@ -58,12 +58,12 @@ for barra, (indice, riga) in zip(barre, top_10_tossici.iterrows()):
     nota_volume = f" (Tot: {int(riga['Totale_Commenti'])} comm.)"
     testo = f"{largh:.1f}%{nota_volume}"
     plt.text(largh + 0.5, barra.get_y() + barra.get_height()/2, testo, 
-             va='center', ha='left', fontsize=9, fontweight='bold', color='#2c3e50')
+             va='center', ha='left', fontsize=16, fontweight='bold', color='#2c3e50')
 
 plt.xlim(0, max(top_10_tossici['Tossicità_Totale_%']) * 1.45)
-plt.title('Creator YouTube con più alta percentuale di Tossicità', fontsize=12, fontweight='bold', pad=15)
-plt.xlabel('Percentuale di contenuti problematici [%]', fontsize=10)
-plt.ylabel('Creator YouTube', fontsize=10)
+plt.title('Creator YouTube con più alta percentuale di Tossicità', fontsize=18, fontweight='bold', pad=15)
+plt.xlabel('Percentuale di contenuti problematici [%]', fontsize=14)
+plt.ylabel('Creator YouTube', fontsize=14)
 plt.grid(axis='x', linestyle='--', alpha=0.7)
 plt.tight_layout()
 

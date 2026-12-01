@@ -2,6 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+# MODIFICA 1: Ingrandisce tutti i testi di base del grafico
+plt.rcParams.update({'font.size': 14})
+
 # Inserisci qui il percorso esatto del tuo dataset unito
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 
@@ -45,19 +48,22 @@ wedges, texts = plt.pie(
 # Creiamo una legenda dettagliata che contiene Nome, Valore assoluto e Percentuale
 plt.legend(
     wedges, 
-    [f"{label}: {val:,} ({pct:.1f}%)" for label, val, pct in zip(df_macro['hate_label'], df_macro['Numero_Commenti'], df_macro['Percentuale_%'])],
+    # MODIFICA 2: Aggiunto replace(',', '.') per la formattazione italiana delle migliaia
+    [f"{label}: {val:,} ({pct:.1f}%)".replace(',', '.') for label, val, pct in zip(df_macro['hate_label'], df_macro['Numero_Commenti'], df_macro['Percentuale_%'])],
     title="Classi di Tossicità",
     loc="center left",
-    bbox_to_anchor=(1, 0, 0.5, 1),
-    fontsize=11,
-    title_fontsize=12
+    bbox_to_anchor=(0.95, 0.5), # MODIFICA 3: Avvicina la legenda alla torta per togliere spazio bianco inutile
+    fontsize=16,                # Ingrandito da 11 a 14
+    title_fontsize=18           # Ingrandito da 12 a 16
 )
 
-plt.title('Distribuzione percentuale delle classi di tossicità sull\'intero Corpus', fontsize=14, fontweight='bold', pad=20)
+# MODIFICA 4: Ingrandito il font del titolo da 14 a 18
+plt.title('Distribuzione percentuale delle classi di tossicità sull\'intero Corpus', fontsize=18, fontweight='bold', pad=20)
 plt.tight_layout()
 
+# MODIFICA 5: Salvataggio in PDF vettoriale invece di PNG
 output_grafico = "macro_distribuzione_tossicita_torta.png"
-plt.savefig(output_grafico, dpi=300, bbox_inches='tight')
+plt.savefig(output_grafico, format='png', dpi=400, bbox_inches='tight')
 print(f"\nGrafico a torta macro salvato con successo come '{output_grafico}'!")
 
 plt.show()

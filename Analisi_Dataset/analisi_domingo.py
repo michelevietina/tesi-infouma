@@ -2,6 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+
+plt.rcParams.update({'font.size':14})
 # Inserisci qui il percorso esatto del tuo dataset unito
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 
@@ -62,12 +64,12 @@ if not top_video.empty:
         # Ordiniamo in modo ascendente per farlo visualizzare correttamente dal basso verso l'alto nel grafico
         top_video_plot = top_video.sort_values(by='Percentuale_Tossicità', ascending=True)
         
-        plt.figure(figsize=(12, 6))
+        plt.figure(figsize=(12, 9))
         
-        # Tronchiamo i titoli troppo lunghi per una perfetta leggibilità
-        titoli_brevi = [str(t)[:60] + '...' if len(str(t)) > 60 else str(t) for t in top_video_plot[colonna_titolo_video]]
+        # 
+        titoli_brevi = [str(t)[:50] + '...' if len(str(t)) > 60 else str(t) for t in top_video_plot[colonna_titolo_video]]
         
-        # Disegniamo la linea del lollipop (il bastoncino)
+        
         plt.hlines(y=titoli_brevi, xmin=0, xmax=top_video_plot['Percentuale_Tossicità'], color='#2c3e50', alpha=0.7, linewidth=2)
         
         # Disegniamo il punto in cima alla linea (il "lecca-lecca")
@@ -77,12 +79,12 @@ if not top_video.empty:
         for i, (idx, row) in enumerate(top_video_plot.iterrows()):
             val = row['Percentuale_Tossicità']
             tot = int(row['Totale_Commenti_Video'])
-            plt.text(val + 0.5, i, f"{val:.1f}% (Tot: {tot})", va='center', ha='left', fontsize=9, fontweight='bold', color='#2c3e50')
+            plt.text(val + 0.5, i, f"{val:.1f}% (Tot: {tot})", va='center', ha='left', fontsize=14, fontweight='bold', color='#2c3e50')
             
-        plt.xlim(0, max(top_video_plot['Percentuale_Tossicità']) * 1.35)
-        plt.title(f'Analisi Lollipop - Video con maggiore % di Tossicità ({creator_target})', fontsize=12, fontweight='bold', pad=15)
-        plt.xlabel('Percentuale di contenuti ostili [%]', fontsize=10)
-        plt.ylabel('Titolo del Video', fontsize=10)
+        plt.xlim(0, max(top_video_plot['Percentuale_Tossicità']) * 1.65)
+        plt.title(f'Analisi Lollipop - Video con maggiore % di Tossicità ({creator_target})', fontsize=18, fontweight='bold', pad=15)
+        plt.xlabel('Percentuale di contenuti ostili [%]', fontsize=14)
+        plt.ylabel('Titolo del Video', fontsize=14)
         plt.grid(axis='x', linestyle='--', alpha=0.5)
         plt.tight_layout()
         

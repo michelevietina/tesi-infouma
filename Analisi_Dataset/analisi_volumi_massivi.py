@@ -2,6 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+plt.rcParams.update({'font.size': 14})
+
 # Percorso del dataset unito
 percorso_dataset = Path(r"C:\Users\mikyv\Desktop\tesi-infouma\YouTube\Dataset_Unito_Analizzato.parquet")
 
@@ -39,9 +41,7 @@ tabella_yt_completa = pd.concat([totale_yt, tabella_yt], axis=1)
 colonne_tossiche = [c for c in ['Inappropriato', 'Offensivo', 'Violento'] if c in tabella_yt_completa.columns]
 tabella_yt_completa['Tossicità_Totale_%'] = tabella_yt_completa[colonne_tossiche].sum(axis=1)
 
-# ==========================================
-# CAMBIAMENTO: Top 10 per VOLUME di commenti
-# ==========================================
+
 # Ordiniamo per totale commenti decrescente e prendiamo i primi 10
 top_10_per_volume = tabella_yt_completa.sort_values(by='Totale_Commenti', ascending=False).head(10)
 
@@ -54,7 +54,7 @@ print(top_10_per_volume_plot[['Totale_Commenti', 'Tossicità_Totale_%']].round(2
 # ==========================================
 # GENERAZIONE DEL GRAFICO TRASPARENTE
 # ==========================================
-plt.figure(figsize=(15, 10))
+plt.figure(figsize=(12, 9))
 # Usiamo un colore diverso (es. blu/azzurro o neutro, es. '#3498db') per distinguerlo dal grafico delle percentuali pure
 barre = plt.barh(top_10_per_volume_plot.index, top_10_per_volume_plot['Tossicità_Totale_%'], color='#3498db', edgecolor='black', linewidth=0.8)
 
@@ -63,14 +63,14 @@ for barra, (indice, riga) in zip(barre, top_10_per_volume_plot.iterrows()):
     largh = barra.get_width()
     # Mostriamo sia la percentuale di tossicità che il volume enorme di commenti assoluti
     nota_volume = f" (Tot: {int(riga['Totale_Commenti']):,} comm.)".replace(",", ".")
-    testo = f"{largh:.1f}%{nota_volume}"
+    testo = f"{largh:.1f}%\n{nota_volume}"
     plt.text(largh + 0.3, barra.get_y() + barra.get_height()/2, testo, 
-             va='center', ha='left', fontsize=9, fontweight='bold', color='#2c3e50')
+             va='center', ha='left', fontsize=16, fontweight='bold', color='#2c3e50')
 
 plt.xlim(0, max(top_10_per_volume_plot['Tossicità_Totale_%']) * 1.55)
-plt.title('Tasso di Tossicità dei Top 10 Creator YouTube per Volume di Commenti', fontsize=12, fontweight='bold', pad=15)
-plt.xlabel('Percentuale di contenuti problematici [%]', fontsize=10)
-plt.ylabel('Creator YouTube (Top per Traffico)', fontsize=10)
+plt.title('Tasso di Tossicità dei Top 10 Creator YouTube per Volume di Commenti', fontsize=18, fontweight='bold', pad=15)
+plt.xlabel('Percentuale di contenuti problematici [%]', fontsize=16)
+plt.ylabel('Creator YouTube (Top per Traffico)', fontsize=16)
 plt.grid(axis='x', linestyle='--', alpha=0.7)
 plt.tight_layout()
 
